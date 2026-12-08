@@ -137,7 +137,7 @@ Let $G^{\text{rt}}_0, G^{\text{dep}}_0$ be the baseline runtime and deployment g
 
 ### Bittensor Testnet Deployment Plan
 1. Provision owner, validator, and multiple distinct miner wallets (`btcli wallet create --network test`).
-2. Fund owner & participant wallets with Testnet TAO (requested early via Federation/Bittensor community channels), verify dynamic `btcli subnet lock_cost --subtensor.network test`, register subnet via `btcli subnet create`, activate with `btcli subnet start`, and publish the live **Testnet NetUID**.
+2. Fund owner & participant wallets with Testnet TAO (requested early via Federation/Bittensor community channels), verify dynamic `btcli subnet burn-cost --network test`, register subnet via `btcli subnet create --network test`, activate with `btcli subnet start --network test`, and publish the live **Testnet NetUID**.
 3. Run 1 Validator + 3 heterogeneous Miners (Baseline AST Miner, Aggressive Yul/LLM Miner, and Adversarial/Control Miner) live on Testnet to demonstrate convergence, anti-copycat filtering, and on-chain weight updates.
 
 ---

@@ -27,9 +27,10 @@
 
 - [x] Chốt Track (`Track 1 — Build a Subnet`) & ý tưởng (`GasForge`) trong [notes/ideation.md](./notes/ideation.md)
 - [x] Soạn hoàn chỉnh Proposal tiếng Anh tại [PROPOSAL.md](./PROPOSAL.md) & form nháp tại [submissions/checkpoint-1-proposal.md](./submissions/checkpoint-1-proposal.md)
-- [x] Đăng ký tham gia trên [HackQuest](https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon)
-- [x] Push `PROPOSAL.md` lên GitHub public repo (`baobot26/gasforge-subnet`)
-- [ ] Nộp **Checkpoint #1** qua [Typeform CP#1](https://xsxo494365r.typeform.com/to/xCL8Loac) trước `2026-12-09 22:59 UTC+7`
-- [ ] Vào nhóm [Telegram](https://t.me/+duYu3Ym-dNIwMzFl) / Bittensor Discord xin **Testnet TAO** sớm để đăng ký `NetUID`
+- [x] Đăng ký tham gia trên [HackQuest](https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon) *(đã xác nhận nút `Start Submit`)*
+- [x] Push `PROPOSAL.md` lên GitHub public repo: https://github.com/baobot26/gasforge-subnet/blob/main/PROPOSAL.md
+- [x] Cài đặt `btcli` v9.23.2 trong WSL2 Ubuntu & kiểm tra live Testnet `burn-cost`: **`1.0000 τ`**
+- [ ] Nộp **Checkpoint #1** qua [Typeform CP#1](https://xsxo494365r.typeform.com/to/xCL8Loac) trước `2026-12-09 22:59 UTC+7` *(chờ Telegram handle)*
+- [ ] Tạo ví Testnet trong WSL2 & vào nhóm [Telegram](https://t.me/+duYu3Ym-dNIwMzFl) / Bittensor Discord xin ~5–10 **Testnet TAO** để đăng ký `NetUID`
 - [ ] Xây dựng PoC (`GasOptSynapse`, Foundry Docker sandbox, AST mutator, Pareto anti-copy scorer, miners), deploy Testnet & quay First Draft Video cho **Checkpoint #2** trước `2026-12-22 22:59 UTC+7`
 - [ ] Hoàn thiện stress-test chống gaming, Live Telemetry Dashboard, tài liệu, video demo & pitch deck, nộp **Final Submission** kèm `Testnet NetUID` trước `2027-01-12 22:59 UTC+7`
