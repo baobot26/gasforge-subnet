@@ -16,7 +16,7 @@
 | 4 | **Your E-mail Address** | Tùy chọn | `<email_cua_ban>` |
 | 5 | **Project Description** | ✅ Có | `GasForge is a Bittensor subnet where miners compete to optimize Solidity/EVM smart contracts for lower gas while validators verify behavioral equivalence and gas savings deterministically in sandboxed Foundry environments.` |
 | 6 | **Selected Track** | ✅ Có | `Build a Subnet` |
-| 7 | **Doc Link** *(proposed solution, technical architecture, Bittensor integration plan, initial roadmap)* | ✅ Có | `<Push file PROPOSAL.md lên GitHub public repo hoặc Notion/Google Docs công khai và dán URL vào đây>` |
+| 7 | **Doc Link** *(proposed solution, technical architecture, Bittensor integration plan, initial roadmap)* | ✅ Có | `https://github.com/baobot26/gasforge-subnet/blob/main/PROPOSAL.md` |
 
 *(Lưu ý: `Project Description` ở trên dài **222 ký tự**, gọn và chuẩn cho cả form Final Submission giới hạn 300 ký tự).*
 

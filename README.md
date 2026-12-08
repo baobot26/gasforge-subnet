@@ -1,52 +1,82 @@
-# 2026 Bittensor Global Hackathon — GasForge (Track 1)
+# GasForge
 
-- **Dự án:** **GasForge** — Decentralized EVM Gas Optimization & Verification Subnet
-- **Track đã chọn:** **Track 1 — Build a Subnet** (`$11,000` pool: `$7,000` + Bitstarter Slot / `$2,000` / `$1,000` + 10x `$100` Community)
-- **Nền tảng:** HackQuest — https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon
-- **Đơn vị tổ chức:** Federation (Opentensor Foundation initiative)
-- **Cộng đồng chính thức:** Telegram — https://t.me/+duYu3Ym-dNIwMzFl
-- **Liên hệ BTC:** `guhuo.b1wl7ch@gmail.com`
+**Decentralized EVM Gas Optimization & Verification Subnet on Bittensor**
 
----
+> Built for the **2026 Bittensor Global Hackathon** — Track 1: *Build a Subnet*
 
-## Mốc thời gian quan trọng (UTC+7)
-
-> **Lưu ý gấp:** Mốc **Checkpoint #1 (Project Proposal)** đóng vào **2026-12-09 22:59 (UTC+7)** (23:59 UTC+8).
-
-| Mốc | Thời gian (UTC+7) | Thời gian gốc (UTC+8) | Nơi nộp |
-|---|---|---|---|
-| **Checkpoint #1: Project Proposal** | `2026-12-09 22:59` | `2026-12-09 23:59` | [Typeform CP#1](https://xsxo494365r.typeform.com/to/xCL8Loac) |
-| **Checkpoint #2: Working Prototype** | `2026-12-22 22:59` | `2026-12-22 23:59` | [Typeform CP#2](https://xsxo494365r.typeform.com/to/tUCKuQgw) |
-| **Holiday Break** | `2026-12-22 23:00` → `2027-01-03 22:59` | `2026-12-23` → `2027-01-03` | Nghỉ lễ (không bắt buộc deliverable) |
-| **Final Submission & Khóa đội hình** | `2027-01-12 22:59` | `2027-01-12 23:59` | [HackQuest](https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon) |
-| **Công bố kết quả (dự kiến)** | `2027-01-16 22:59` | `2027-01-16 23:59` | HackQuest |
+[![Hackathon](https://img.shields.io/badge/HackQuest-2026%20Bittensor%20Global%20Hackathon-blue)](https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon)
+[![Track](https://img.shields.io/badge/Track%201-Build%20a%20Subnet-brightgreen)](./PROPOSAL.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 ---
 
-## Cấu trúc thư mục
+## Overview
+
+**GasForge** turns Solidity/EVM gas optimization into a verifiable digital commodity on Bittensor:
+
+- **Miners** compete using LLM agents, Solidity AST passes, Yul rewrites, or evolutionary search to produce lower-gas smart contracts.
+- **Validators** score candidates **100% deterministically on CPU** inside isolated Foundry Docker sandboxes using a **Three-Layer Verification Gate** (ABI & safety lock → public + private hidden tests → differential fuzzing against the baseline contract).
+- **Anti-Gaming & Incentive Design:** Combines semantics-preserving AST challenge mutation (anti-caching), normalized runtime bytecode deduplication with first-commit priority (anti-copycat/Sybil), composite runtime + deployment gas scoring (`80/20`, convex Pareto curve $p=2$), and Bittensor **Commit-Reveal Weights (CR3)** (anti-weight-copying).
+- **Subtensor EVM & Ecosystem Fit:** Complementary to Bitsec (SN60) security auditing, optimizing smart contracts for Ethereum, L2 rollups, and **Subtensor EVM** alike.
+
+---
+
+## Documentation
+
+- **[Project Proposal (Checkpoint #1)](./PROPOSAL.md)** — Full technical architecture, `GasOptSynapse` protocol, mathematical scoring function, anti-gaming analysis, dTAO sustainability model, and roadmap.
+- **[Workspace Tracker](./TRACKER.md)** — Hackathon milestones, deadlines, and progress checklist.
+- **[Contest Reference](./CONTEST.md)** — Tracks, prize pool, judging rubrics, and Bittensor developer links.
+
+---
+
+## Architecture (High-Level)
 
 ```text
-2026-bittensor-global-hackathon/
-├── README.md                              # Tổng quan nhanh, mốc nộp & checklist tiến độ
-├── CONTEST.md                             # Toàn bộ thể lệ, 3 tracks, giải thưởng, rubric & tài liệu Bittensor
-├── PROPOSAL.md                            # Bản Proposal tiếng Anh chuẩn nộp cho Checkpoint #1 (Doc Link)
-├── notes/
-│   └── ideation.md                        # Chốt Track 1 (GasForge), lý do chọn & quản trị rủi ro
-├── submissions/
-│   ├── checkpoint-1-proposal.md           # Các trường copy-paste cho Typeform CP#1
-│   ├── checkpoint-2-prototype.md          # Bản nháp + checklist cho Checkpoint #2
-│   └── final-submission.md                # Form nộp bài cuối cùng trên HackQuest & checklist deliverables
-└── src/                                   # Mã nguồn subnet (validator, miners, Foundry sandbox, dashboard)
+DeFi / Subtensor EVM Challenges (+ AST Mutator)
+                    │
+                    ▼
+          GasForge Validator
+     ┌──────────────┴──────────────┐
+     │  GasOptSynapse (Dendrite)   │
+     ▼                             ▼
+ Competing Miners             Sandboxed Foundry Verifier
+ (LLM / AST / Yul)            (ABI Lock + Hidden Tests + Diff Fuzz)
+                                   │
+                                   ▼
+                     Pareto + Anti-Copy Scorer
+                                   │
+                                   ▼
+                 Subtensor Testnet (CR3 + Yuma Consensus)
+                                   │
+                                   ▼
+                      Live Telemetry Web Dashboard
 ```
 
 ---
 
-## Checklist tiến độ
+## Repository Structure
 
-- [x] Chốt Track (`Track 1 — Build a Subnet`) & ý tưởng (`GasForge`) trong [notes/ideation.md](./notes/ideation.md)
-- [x] Soạn hoàn chỉnh Proposal tiếng Anh tại [PROPOSAL.md](./PROPOSAL.md) & form nháp tại [submissions/checkpoint-1-proposal.md](./submissions/checkpoint-1-proposal.md)
-- [ ] Đăng ký tham gia trên [HackQuest](https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon) và vào nhóm [Telegram](https://t.me/+duYu3Ym-dNIwMzFl)
-- [ ] Push `PROPOSAL.md` lên GitHub public repo (hoặc Notion/Google Docs) để lấy Doc Link và nộp **Checkpoint #1** qua [Typeform CP#1](https://xsxo494365r.typeform.com/to/xCL8Loac) trước `2026-12-09 22:59 UTC+7`
-- [ ] Xin **Testnet TAO** sớm trên Telegram BTC / Bittensor Discord để sẵn sàng đăng ký `NetUID`
-- [ ] Xây dựng PoC (`GasOptSynapse`, Foundry Docker sandbox, AST mutator, Pareto anti-copy scorer, miners), deploy Testnet & quay First Draft Video cho **Checkpoint #2** trước `2026-12-22 22:59 UTC+7`
-- [ ] Hoàn thiện stress-test chống gaming, Live Telemetry Dashboard, tài liệu, video demo & pitch deck, nộp **Final Submission** kèm `Testnet NetUID` trước `2027-01-12 22:59 UTC+7`
+```text
+.
+├── PROPOSAL.md                 # Checkpoint #1 Project Proposal (Architecture, Incentive Math, Roadmap)
+├── README.md                   # Project overview (this file)
+├── TRACKER.md                  # Internal milestone & deadline tracker
+├── CONTEST.md                  # Hackathon rules, tracks, and rubrics
+├── notes/                      # Track analysis & design notes
+├── submissions/                # Checkpoint #1, #2, and Final Submission templates
+└── src/                        # Subnet implementation (Validator, Miners, Foundry Sandbox, Dashboard)
+```
+
+---
+
+## Roadmap
+
+- [x] **Checkpoint #1 (Dec 9, 2026):** Project Proposal, mathematical incentive specification, and anti-gaming design ([`PROPOSAL.md`](./PROPOSAL.md)).
+- [ ] **Checkpoint #2 (Dec 22, 2026):** Working Prototype — `GasOptSynapse`, Foundry Docker verification sandbox, AST challenge mutator, Pareto anti-copy scorer, reference miners, and initial Testnet deployment.
+- [ ] **Final Submission (Jan 12, 2027):** Live **Bittensor Testnet NetUID**, adversarial red-team verification suite, Live Telemetry Web Dashboard, GitHub PR Bot demo, and full demo video & pitch.
+
+---
+
+## License
+
+MIT — see [LICENSE](./LICENSE).
