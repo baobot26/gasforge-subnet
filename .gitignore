@@ -1,0 +1,57 @@
+# Secrets, environment & Bittensor wallets (NEVER commit!)
+.env
+.env.*
+!.env.example
+wallets/
+.bittensor/
+*coldkey*
+*hotkey*
+*.pem
+*.key
+*.secret
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Foundry / Solidity
+out/
+cache/
+broadcast/
+lcov.info
+
+# Node / Next.js (Telemetry Dashboard)
+node_modules/
+.next/
+.turbo/
+.vercel/
+npm-debug.log*
+pnpm-debug.log*
+
+# Local runtime & databases
+*.log
+*.sqlite
+*.sqlite3
+*.db
+tmp/
+.tmp/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
